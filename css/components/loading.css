@@ -1,0 +1,5 @@
+.loading{position:fixed;inset:0;display:grid;place-items:center;z-index:5;background:radial-gradient(ellipse at 50% 40%,#8dbfcb,#3b6678);padding:25px;text-align:center}
+.loading h2{font-size:29px;margin:0 0 9px;letter-spacing:-.04em}
+.loading p{font-size:14px;color:#f5fafa;max-width:420px;line-height:1.6}
+.loading[hidden]{display:none}
+.loading button{background:#173a48;border:1px solid var(--line);padding:10px 18px;border-radius:8px}

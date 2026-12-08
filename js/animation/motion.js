@@ -1,0 +1,16 @@
+// pelican-bike | motion
+(function (PB) {
+  'use strict';
+  PB.modules.motion = function (ctx) {
+    const { T, $, TAU, clamp, mix, state, controls, keys, R, BIKE_SCALE, GROUND_Y, aircraft, posePair, placeRoad, water, waterMat, islands, clouds, refreshControls } = ctx;
+    function wrap(v,center,period){return v+Math.round((center-v)/period)*period}
+    function updateRig(dt,force=false){const s=state,ground=s.mode==='ride';const f=Number(controls.flap.value)/100,turn=(keys.has('ArrowLeft')?1:0)-(keys.has('ArrowRight')?1:0),climb=(keys.has('ArrowUp')?1:0)-(keys.has('ArrowDown')?1:0);const k=force?1:1-Math.exp(-dt*2.7);if(dt>0){s.t+=dt;if(ground){if(climb){s.speedInput=clamp((s.lastSpeed===Number(controls.speed.value)?s.speedInput:Number(controls.speed.value))+climb*dt*14,0,50);if(!Number.isFinite(s.speedInput))s.speedInput=Number(controls.speed.value);controls.speed.value=s.speedInput;s.lastSpeed=Number(controls.speed.value);refreshControls()}else{s.speedInput=Number(controls.speed.value);s.lastSpeed=s.speedInput} }s.speed=mix(s.speed,Number(controls.speed.value),k);const vel=s.speed/3.6;
+      if(ground){s.alt=GROUND_Y;s.roadAlong+=vel*dt;const laneVelocity=-turn*Math.min(vel*.22,1.5);s.lane=clamp(s.lane+laneVelocity*dt,-2.5,2.5);const a=s.roadHeading;s.x=s.roadX+Math.cos(a)*s.roadAlong+Math.sin(a)*s.lane;s.z=s.roadZ-Math.sin(a)*s.roadAlong+Math.cos(a)*s.lane;s.heading=mix(s.heading,a+turn*(vel>.1?.13:0),k);s.bank=mix(s.bank,turn*(vel>.1?.17:0),k);s.pitch=mix(s.pitch,0,k);s.wheel=(s.wheel-vel/(R*BIKE_SCALE)*dt)%TAU;s.crankPhase=(s.crankPhase-vel/(R*BIKE_SCALE)*dt*.34)%TAU;placeRoad()}
+      else{if(climb){if(!Number.isFinite(s.heightAccumulator)||s.lastHeight!==Number(controls.height.value))s.heightAccumulator=Number(controls.height.value);s.heightAccumulator=clamp(s.heightAccumulator+climb*dt*4,3,19);controls.height.value=s.heightAccumulator;s.lastHeight=Number(controls.height.value);refreshControls()}else{s.heightAccumulator=Number(controls.height.value);s.lastHeight=s.heightAccumulator}const targetAlt=Number(controls.height.value);s.alt=mix(s.alt,targetAlt,k);s.heading+=turn*dt*.64+Math.sin(s.t*.20)*dt*.025;s.bank=mix(s.bank,turn*.42,k);s.pitch=mix(s.pitch,clamp((targetAlt-s.alt)*.085,-.19,.19),k);s.x+=Math.cos(s.heading)*vel*dt;s.z-=Math.sin(s.heading)*vel*dt;s.wheel=(s.wheel-vel/R*dt)%TAU;s.crankPhase=(s.crankPhase-vel/R*dt*.34)%TAU;s.flapPhase=(s.flapPhase+TAU*(.65+f*.85)*dt)%TAU}}
+      const beat=Math.sin(s.flapPhase);aircraft.position.set(s.x,s.alt+(ground?0:.09*beat*f),s.z);aircraft.rotation.set(0,s.heading,0,'YXZ');posePair(s.mode);
+      water.position.x=Math.floor(s.x/10)*10;water.position.z=Math.floor(s.z/10)*10;waterMat.uniforms.time.value=s.t;for(const o of islands){o.g.position.x=wrap(o.base[0],s.x,158);o.g.position.z=wrap(o.base[1],s.z,158)}for(const o of clouds){o.g.position.x=wrap(o.base[0]+s.t*.19,s.x,245);o.g.position.z=wrap(o.base[1],s.z,245)}
+      $('#speedRead').innerHTML=Math.round(s.speed)+'<em>km/h</em>';$('#altRead').innerHTML=s.alt.toFixed(1)+'<em>m</em>';$('#wingRead').innerHTML=ground?Math.round(s.speed/3.6/(R*BIKE_SCALE)*.34/TAU*60)+'<em>rpm</em>':(.65+f*.85).toFixed(1)+'<em>Hz</em>';
+    }
+    Object.assign(ctx, { updateRig });
+  };
+})(window.PelicanBike);

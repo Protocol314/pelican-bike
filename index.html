@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1,viewport-fit=cover" name="viewport"/>
+  <title>
+   pelican-bike
+  </title>
+  <link href="css/core/base.css" rel="stylesheet"/>
+  <link href="css/scene/viewport.css" rel="stylesheet"/>
+  <link href="css/components/header.css" rel="stylesheet"/>
+  <link href="css/components/controls.css" rel="stylesheet"/>
+  <link href="css/components/loading.css" rel="stylesheet"/>
+  <link href="css/components/swap.css" rel="stylesheet"/>
+  <link href="css/layout/responsive.css" rel="stylesheet"/>
+ </head>
+ <body data-mode="ride">
+  <div aria-label="Interactive 3D pelican riding a bicycle" id="stage">
+  </div>
+  <div class="shade">
+  </div>
+  <header class="header">
+   <div class="kicker">
+    <span class="dot">
+    </span>
+    3D animation benchmark
+   </div>
+   <h1>
+    pelican-bike
+   </h1>
+   <p>
+    <span id="modeSubtitle">
+     Pelican riding a bicycle
+    </span>
+   </p>
+  </header>
+  <div aria-label="Motion telemetry" class="telemetry">
+   <div class="readout">
+    <small id="speedTelemetryLabel">
+     Cycling speed
+    </small>
+    <strong id="speedRead">
+     22
+     <em>
+      km/h
+     </em>
+    </strong>
+   </div>
+   <div class="readout flight-only">
+    <small>
+     Altitude
+    </small>
+    <strong id="altRead">
+     0.6
+     <em>
+      m
+     </em>
+    </strong>
+   </div>
+   <div class="readout">
+    <small id="wingLabel">
+     Cadence
+    </small>
+    <strong id="wingRead">
+     25
+     <em>
+      rpm
+     </em>
+    </strong>
+   </div>
+  </div>
+  <div class="credits">
+   Procedural 3D · Three.js
+  </div>
+  <section aria-label="Scene controls" class="swap-panel" data-busy="false" data-revealed="false" id="swapPanel">
+   <button aria-label="Swap scene" class="swap-button" id="swap" title="Swap (T)">
+    <span id="swapText">
+     Swap
+    </span>
+    <b aria-hidden="true">
+     ⇄
+    </b>
+   </button>
+   <div class="swap-top swap-details">
+    <small>
+     Token engine
+    </small>
+    <span id="modeCode">
+     01 / CYCLING
+    </span>
+   </div>
+   <div aria-label="Swap progress" aria-valuemax="100" aria-valuemin="0" aria-valuenow="0" class="progress-track swap-details" id="progress" role="progressbar">
+    <div class="progress-fill" id="progressFill">
+    </div>
+   </div>
+   <div class="token-info swap-details">
+    <span aria-live="polite" class="token-phase" id="tokenPhase">
+     ASSEMBLED
+    </span>
+    <span>
+     <strong id="tokenCount">
+      0
+     </strong>
+     / 12,288
+    </span>
+   </div>
+   <div class="token-details swap-details" id="tokenDetails">
+    8,192 bird · 4,096 bicycle · fixed IDs
+   </div>
+   <div class="hint swap-details">
+    5.2 s · deterministic geometry tokens
+   </div>
+  </section>
+  <button aria-controls="panel" aria-expanded="true" class="panel-toggle" id="toggle">
+   Hide controls
+  </button>
+  <section aria-label="Motion controls" class="panel" id="panel">
+   <h2 id="controlTitle">
+    Cycling controls
+   </h2>
+   <label for="speed">
+    <span id="speedLabel">
+     Cycling speed
+    </span>
+    <output id="speedOut">
+     22 km/h
+    </output>
+   </label>
+   <input id="speed" max="50" min="0" step="1" type="range" value="22"/>
+   <div class="flight-only">
+    <label for="height">
+     <span id="heightLabel">
+      Target altitude
+     </span>
+     <output id="heightOut">
+      7 m
+     </output>
+    </label>
+    <input disabled="" id="height" max="19" min="3" step=".5" type="range" value="7"/>
+   </div>
+   <div class="flight-only">
+    <label for="flap">
+     <span id="flapLabel">
+      Wingbeat intensity
+     </span>
+     <output id="flapOut">
+      75%
+     </output>
+    </label>
+    <input disabled="" id="flap" max="100" min="0" step="1" type="range" value="75"/>
+   </div>
+   <div class="section">
+    Camera
+   </div>
+   <div aria-label="Camera mode" class="seg">
+    <button aria-pressed="true" class="active" data-view="orbit">
+     Orbit
+    </button>
+    <button aria-pressed="false" data-view="side">
+     Side
+    </button>
+    <button aria-pressed="false" data-view="chase">
+     Chase
+    </button>
+   </div>
+   <div class="actions">
+    <button aria-pressed="false" class="primary" id="pause">
+     Pause
+    </button>
+    <button id="reset">
+     Reset scene
+    </button>
+   </div>
+   <div aria-label="Touch controls" class="mobile">
+    <button aria-label="Bank left" data-key="ArrowLeft">
+     ←
+    </button>
+    <button aria-label="Accelerate" data-key="ArrowUp">
+     ↑
+    </button>
+    <button aria-label="Brake" data-key="ArrowDown">
+     ↓
+    </button>
+    <button aria-label="Bank right" data-key="ArrowRight">
+     →
+    </button>
+   </div>
+  </section>
+  <div class="footer">
+   <small>
+    Controls
+   </small>
+   <div class="keys">
+    <span class="key">
+     A
+    </span>
+    <span class="key">
+     D
+    </span>
+    steer
+    <span class="key">
+     W
+    </span>
+    <span class="key">
+     S
+    </span>
+    <span id="keyHint">
+     accelerate / brake
+    </span>
+   </div>
+   <div class="keys">
+    <span class="key">
+     Space
+    </span>
+    pause ·
+    <span class="key">
+     T
+    </span>
+    swap · drag / zoom
+   </div>
+  </div>
+  <div class="loading" id="loading">
+   <div>
+    <h2>
+     pelican-bike
+    </h2>
+    <p id="loadingText" role="status">
+     Loading the Three.js scene…
+    </p>
+    <button hidden="" id="retry">
+     Try again
+    </button>
+   </div>
+  </div>
+  <script src="js/core/namespace.js">
+  </script>
+  <script src="js/core/scene.js">
+  </script>
+  <script src="js/core/geometry.js">
+  </script>
+  <script src="js/environment/ocean.js">
+  </script>
+  <script src="js/environment/landscape.js">
+  </script>
+  <script src="js/models/materials.js">
+  </script>
+  <script src="js/models/pelican.js">
+  </script>
+  <script src="js/models/bicycle.js">
+  </script>
+  <script src="js/environment/causeway.js">
+  </script>
+  <script src="js/core/state.js">
+  </script>
+  <script src="js/animation/rig.js">
+  </script>
+  <script src="js/ui/interface.js">
+  </script>
+  <script src="js/animation/token-swap.js">
+  </script>
+  <script src="js/animation/motion.js">
+  </script>
+  <script src="js/animation/camera.js">
+  </script>
+  <script src="js/ui/input.js">
+  </script>
+  <script src="js/main.js">
+  </script>
+  <script src="js/core/bootstrap.js">
+  </script>
+ </body>
+</html>

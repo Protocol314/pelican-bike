@@ -1,0 +1,29 @@
+.swap-panel{position:absolute;left:50%;top:24px;transform:translateX(-50%);width:330px;z-index:3;background:var(--glass);border:1px solid var(--line);border-radius:13px;padding:13px 14px;backdrop-filter:blur(16px);box-shadow:0 8px 24px #12303d20}
+.swap-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:9px}
+.swap-top small,.token-info small{font-size:9px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:750}
+.swap-top span{font:10px ui-monospace,monospace;color:var(--accent)}
+.swap-button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;border:1px solid #ffcf8d88;background:#f8b96f;color:#26343b;border-radius:8px;padding:11px 12px;font-size:12px;font-weight:760;line-height:1.25;text-align:left}
+.swap-button:hover{background:#ffd9a5}
+.swap-button:disabled{cursor:wait;background:#bdc6c1;color:#36484d;border-color:#bdc6c1}
+.swap-button b{font-size:20px;line-height:1}
+.progress-track{height:3px;background:#ffffff15;border-radius:8px;margin:12px 0 9px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:var(--accent);border-radius:8px}
+.token-info{display:flex;justify-content:space-between;gap:8px;font-family:ui-monospace,monospace;font-size:10px;color:#e9f2f0}
+.token-info strong{font-weight:600;color:var(--accent);font-variant-numeric:tabular-nums}
+.token-details{font-size:9px;margin-top:7px;color:var(--muted);line-height:1.4;font-variant-numeric:tabular-nums}
+.token-phase{font-weight:700;color:#f4f7f4}
+.panel input:disabled{opacity:.35;cursor:not-allowed}
+.panel button:disabled{opacity:.55;cursor:not-allowed}
+.swap-panel .hint{font-size:9px;color:var(--muted);margin-top:8px;line-height:1.4}
+.swap-panel[data-busy=true] .swap-top span{color:#fff3d4}
+.swap-panel[data-busy=true] .progress-fill{box-shadow:0 0 10px var(--accent)}
+.header{max-width:calc(50% - 195px)}
+
+
+/* The first screen is an ordinary cycling benchmark. Diagnostics are revealed by interaction. */
+.swap-panel[data-revealed="false"] { width:auto; min-width:104px; padding:5px; }
+.swap-panel[data-revealed="false"] .swap-details { display:none; }
+.swap-panel[data-revealed="false"] .swap-button { background:#ffffff09; border-color:var(--line); color:var(--ink); padding:8px 12px; font-size:11px; }
+.swap-panel[data-revealed="false"] .swap-button:hover { background:#ffffff25; }
+.swap-top { margin-top:10px; margin-bottom:0; }
+body[data-mode="ride"] .flight-only { display:none; }
